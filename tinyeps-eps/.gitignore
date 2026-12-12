@@ -1,5 +1,0 @@
-build/
-__pycache__/
-*.pyc
-firmware/.pio/
-results/hil_*.json.bak
