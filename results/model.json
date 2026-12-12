@@ -1,0 +1,22 @@
+{
+  "window": 50,
+  "stride": 25,
+  "features": [
+    "min_maxV",
+    "min_maxI",
+    "mean_maxV",
+    "mean_maxI",
+    "min_meanI",
+    "mean_meanI"
+  ],
+  "w": [
+    -3.174483060836792,
+    -4.087926864624023,
+    -0.1279667764902115,
+    4.280357360839844,
+    6.894467830657959,
+    -8.779718399047852
+  ],
+  "b": 7.34092378616333,
+  "note": "score = w.x + b ; fault if score > 0 ; x = six window features (see features.py)"
+}
