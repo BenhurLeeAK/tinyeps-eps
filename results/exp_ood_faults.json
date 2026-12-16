@@ -1,0 +1,810 @@
+{
+  "note": "SIMULATED DATA. Fault types 3 and 4 are OUT-OF-DISTRIBUTION: never seen in training, no retraining. The LDA detector is trained per seed on the 40 nominal training runs (fault types 0/1/2 only).\nThe 20 test satellites (seeds seed0+40..59) are then re-simulated with a forced fault type:\n  1 panel failure, 2 cell failure       -> in-distribution reference (same satellites, forced type)\n  3 partial shading       (TEST-ONLY)   -> I 40-70 % of nominal, V 92-100 %   [out-of-distribution]\n  4 gradual degradation   (TEST-ONLY)   -> I ramps to 30-60 %, V to 85-95 % by end of run [OOD]\nEvery test run is faulty, so only recall is meaningful (precision/F1 would need healthy runs; the\npre-onset alarm count is reported instead). For type 4 the label is 'faulty from onset', including the\nearly part of the ramp where the loss is still tiny, so window recall is also broken down by the mean\ncurrent loss in the window.",
+  "seeds": [
+    1000,
+    2000,
+    3000,
+    4000,
+    5000
+  ],
+  "summary": {
+    "panel failure": {
+      "out_of_distribution": false,
+      "window_recall": [
+        0.986,
+        0.002
+      ],
+      "runs_detected_total": 100,
+      "runs_total": 100,
+      "runs_with_alarm_before_onset_total": 3,
+      "recall_by_window_current_loss_pooled": {
+        "0.0-0.1": {
+          "detected": 0,
+          "windows": 0,
+          "recall": null
+        },
+        "0.1-0.2": {
+          "detected": 0,
+          "windows": 0,
+          "recall": null
+        },
+        "0.2-0.3": {
+          "detected": 0,
+          "windows": 0,
+          "recall": null
+        },
+        "0.3-0.5": {
+          "detected": 0,
+          "windows": 0,
+          "recall": null
+        },
+        "0.5-1.0": {
+          "detected": 4845,
+          "windows": 4912,
+          "recall": 0.9864
+        }
+      }
+    },
+    "cell failure": {
+      "out_of_distribution": false,
+      "window_recall": [
+        0.98,
+        0.005
+      ],
+      "runs_detected_total": 100,
+      "runs_total": 100,
+      "runs_with_alarm_before_onset_total": 3,
+      "recall_by_window_current_loss_pooled": {
+        "0.0-0.1": {
+          "detected": 0,
+          "windows": 0,
+          "recall": null
+        },
+        "0.1-0.2": {
+          "detected": 0,
+          "windows": 0,
+          "recall": null
+        },
+        "0.2-0.3": {
+          "detected": 0,
+          "windows": 0,
+          "recall": null
+        },
+        "0.3-0.5": {
+          "detected": 0,
+          "windows": 7,
+          "recall": 0.0
+        },
+        "0.5-1.0": {
+          "detected": 4816,
+          "windows": 4906,
+          "recall": 0.9817
+        }
+      }
+    },
+    "partial shading (OOD)": {
+      "out_of_distribution": true,
+      "window_recall": [
+        0.01,
+        0.003
+      ],
+      "runs_detected_total": 2,
+      "runs_total": 100,
+      "runs_with_alarm_before_onset_total": 3,
+      "recall_by_window_current_loss_pooled": {
+        "0.0-0.1": {
+          "detected": 0,
+          "windows": 0,
+          "recall": null
+        },
+        "0.1-0.2": {
+          "detected": 0,
+          "windows": 4,
+          "recall": 0.0
+        },
+        "0.2-0.3": {
+          "detected": 0,
+          "windows": 21,
+          "recall": 0.0
+        },
+        "0.3-0.5": {
+          "detected": 32,
+          "windows": 3315,
+          "recall": 0.0097
+        },
+        "0.5-1.0": {
+          "detected": 18,
+          "windows": 1581,
+          "recall": 0.0114
+        }
+      }
+    },
+    "gradual degradation (OOD)": {
+      "out_of_distribution": true,
+      "window_recall": [
+        0.011,
+        0.002
+      ],
+      "runs_detected_total": 3,
+      "runs_total": 100,
+      "runs_with_alarm_before_onset_total": 3,
+      "recall_by_window_current_loss_pooled": {
+        "0.0-0.1": {
+          "detected": 13,
+          "windows": 926,
+          "recall": 0.014
+        },
+        "0.1-0.2": {
+          "detected": 6,
+          "windows": 882,
+          "recall": 0.0068
+        },
+        "0.2-0.3": {
+          "detected": 9,
+          "windows": 936,
+          "recall": 0.0096
+        },
+        "0.3-0.5": {
+          "detected": 21,
+          "windows": 1695,
+          "recall": 0.0124
+        },
+        "0.5-1.0": {
+          "detected": 4,
+          "windows": 482,
+          "recall": 0.0083
+        }
+      }
+    }
+  },
+  "per_seed": {
+    "panel failure": [
+      {
+        "seed": 1000,
+        "window_recall": 0.9881,
+        "positive_decided_windows": 1009,
+        "healthy_runs": 0,
+        "false_alarm_runs": 0,
+        "faulty_runs": 20,
+        "faulty_runs_detected": 20,
+        "faulty_runs_alarm_before_onset": 1,
+        "recall_by_window_current_loss": {
+          "0.0-0.1": [
+            0,
+            0
+          ],
+          "0.1-0.2": [
+            0,
+            0
+          ],
+          "0.2-0.3": [
+            0,
+            0
+          ],
+          "0.3-0.5": [
+            0,
+            0
+          ],
+          "0.5-1.0": [
+            997,
+            1009
+          ]
+        }
+      },
+      {
+        "seed": 2000,
+        "window_recall": 0.9895,
+        "positive_decided_windows": 1046,
+        "healthy_runs": 0,
+        "false_alarm_runs": 0,
+        "faulty_runs": 20,
+        "faulty_runs_detected": 20,
+        "faulty_runs_alarm_before_onset": 2,
+        "recall_by_window_current_loss": {
+          "0.0-0.1": [
+            0,
+            0
+          ],
+          "0.1-0.2": [
+            0,
+            0
+          ],
+          "0.2-0.3": [
+            0,
+            0
+          ],
+          "0.3-0.5": [
+            0,
+            0
+          ],
+          "0.5-1.0": [
+            1035,
+            1046
+          ]
+        }
+      },
+      {
+        "seed": 3000,
+        "window_recall": 0.9846,
+        "positive_decided_windows": 974,
+        "healthy_runs": 0,
+        "false_alarm_runs": 0,
+        "faulty_runs": 20,
+        "faulty_runs_detected": 20,
+        "faulty_runs_alarm_before_onset": 0,
+        "recall_by_window_current_loss": {
+          "0.0-0.1": [
+            0,
+            0
+          ],
+          "0.1-0.2": [
+            0,
+            0
+          ],
+          "0.2-0.3": [
+            0,
+            0
+          ],
+          "0.3-0.5": [
+            0,
+            0
+          ],
+          "0.5-1.0": [
+            959,
+            974
+          ]
+        }
+      },
+      {
+        "seed": 4000,
+        "window_recall": 0.984,
+        "positive_decided_windows": 939,
+        "healthy_runs": 0,
+        "false_alarm_runs": 0,
+        "faulty_runs": 20,
+        "faulty_runs_detected": 20,
+        "faulty_runs_alarm_before_onset": 0,
+        "recall_by_window_current_loss": {
+          "0.0-0.1": [
+            0,
+            0
+          ],
+          "0.1-0.2": [
+            0,
+            0
+          ],
+          "0.2-0.3": [
+            0,
+            0
+          ],
+          "0.3-0.5": [
+            0,
+            0
+          ],
+          "0.5-1.0": [
+            924,
+            939
+          ]
+        }
+      },
+      {
+        "seed": 5000,
+        "window_recall": 0.9852,
+        "positive_decided_windows": 944,
+        "healthy_runs": 0,
+        "false_alarm_runs": 0,
+        "faulty_runs": 20,
+        "faulty_runs_detected": 20,
+        "faulty_runs_alarm_before_onset": 0,
+        "recall_by_window_current_loss": {
+          "0.0-0.1": [
+            0,
+            0
+          ],
+          "0.1-0.2": [
+            0,
+            0
+          ],
+          "0.2-0.3": [
+            0,
+            0
+          ],
+          "0.3-0.5": [
+            0,
+            0
+          ],
+          "0.5-1.0": [
+            930,
+            944
+          ]
+        }
+      }
+    ],
+    "cell failure": [
+      {
+        "seed": 1000,
+        "window_recall": 0.9832,
+        "positive_decided_windows": 1009,
+        "healthy_runs": 0,
+        "false_alarm_runs": 0,
+        "faulty_runs": 20,
+        "faulty_runs_detected": 20,
+        "faulty_runs_alarm_before_onset": 1,
+        "recall_by_window_current_loss": {
+          "0.0-0.1": [
+            0,
+            0
+          ],
+          "0.1-0.2": [
+            0,
+            0
+          ],
+          "0.2-0.3": [
+            0,
+            0
+          ],
+          "0.3-0.5": [
+            0,
+            0
+          ],
+          "0.5-1.0": [
+            992,
+            1009
+          ]
+        }
+      },
+      {
+        "seed": 2000,
+        "window_recall": 0.9857,
+        "positive_decided_windows": 1046,
+        "healthy_runs": 0,
+        "false_alarm_runs": 0,
+        "faulty_runs": 20,
+        "faulty_runs_detected": 20,
+        "faulty_runs_alarm_before_onset": 2,
+        "recall_by_window_current_loss": {
+          "0.0-0.1": [
+            0,
+            0
+          ],
+          "0.1-0.2": [
+            0,
+            0
+          ],
+          "0.2-0.3": [
+            0,
+            0
+          ],
+          "0.3-0.5": [
+            0,
+            1
+          ],
+          "0.5-1.0": [
+            1031,
+            1045
+          ]
+        }
+      },
+      {
+        "seed": 3000,
+        "window_recall": 0.9815,
+        "positive_decided_windows": 974,
+        "healthy_runs": 0,
+        "false_alarm_runs": 0,
+        "faulty_runs": 20,
+        "faulty_runs_detected": 20,
+        "faulty_runs_alarm_before_onset": 0,
+        "recall_by_window_current_loss": {
+          "0.0-0.1": [
+            0,
+            0
+          ],
+          "0.1-0.2": [
+            0,
+            0
+          ],
+          "0.2-0.3": [
+            0,
+            0
+          ],
+          "0.3-0.5": [
+            0,
+            2
+          ],
+          "0.5-1.0": [
+            956,
+            972
+          ]
+        }
+      },
+      {
+        "seed": 4000,
+        "window_recall": 0.9702,
+        "positive_decided_windows": 939,
+        "healthy_runs": 0,
+        "false_alarm_runs": 0,
+        "faulty_runs": 20,
+        "faulty_runs_detected": 20,
+        "faulty_runs_alarm_before_onset": 0,
+        "recall_by_window_current_loss": {
+          "0.0-0.1": [
+            0,
+            0
+          ],
+          "0.1-0.2": [
+            0,
+            0
+          ],
+          "0.2-0.3": [
+            0,
+            0
+          ],
+          "0.3-0.5": [
+            0,
+            1
+          ],
+          "0.5-1.0": [
+            911,
+            938
+          ]
+        }
+      },
+      {
+        "seed": 5000,
+        "window_recall": 0.9799,
+        "positive_decided_windows": 945,
+        "healthy_runs": 0,
+        "false_alarm_runs": 0,
+        "faulty_runs": 20,
+        "faulty_runs_detected": 20,
+        "faulty_runs_alarm_before_onset": 0,
+        "recall_by_window_current_loss": {
+          "0.0-0.1": [
+            0,
+            0
+          ],
+          "0.1-0.2": [
+            0,
+            0
+          ],
+          "0.2-0.3": [
+            0,
+            0
+          ],
+          "0.3-0.5": [
+            0,
+            3
+          ],
+          "0.5-1.0": [
+            926,
+            942
+          ]
+        }
+      }
+    ],
+    "partial shading (OOD)": [
+      {
+        "seed": 1000,
+        "window_recall": 0.0129,
+        "positive_decided_windows": 1011,
+        "healthy_runs": 0,
+        "false_alarm_runs": 0,
+        "faulty_runs": 20,
+        "faulty_runs_detected": 1,
+        "faulty_runs_alarm_before_onset": 1,
+        "recall_by_window_current_loss": {
+          "0.0-0.1": [
+            0,
+            0
+          ],
+          "0.1-0.2": [
+            0,
+            0
+          ],
+          "0.2-0.3": [
+            0,
+            2
+          ],
+          "0.3-0.5": [
+            10,
+            656
+          ],
+          "0.5-1.0": [
+            3,
+            353
+          ]
+        }
+      },
+      {
+        "seed": 2000,
+        "window_recall": 0.0105,
+        "positive_decided_windows": 1047,
+        "healthy_runs": 0,
+        "false_alarm_runs": 0,
+        "faulty_runs": 20,
+        "faulty_runs_detected": 1,
+        "faulty_runs_alarm_before_onset": 2,
+        "recall_by_window_current_loss": {
+          "0.0-0.1": [
+            0,
+            0
+          ],
+          "0.1-0.2": [
+            0,
+            1
+          ],
+          "0.2-0.3": [
+            0,
+            5
+          ],
+          "0.3-0.5": [
+            2,
+            667
+          ],
+          "0.5-1.0": [
+            9,
+            374
+          ]
+        }
+      },
+      {
+        "seed": 3000,
+        "window_recall": 0.0072,
+        "positive_decided_windows": 976,
+        "healthy_runs": 0,
+        "false_alarm_runs": 0,
+        "faulty_runs": 20,
+        "faulty_runs_detected": 0,
+        "faulty_runs_alarm_before_onset": 0,
+        "recall_by_window_current_loss": {
+          "0.0-0.1": [
+            0,
+            0
+          ],
+          "0.1-0.2": [
+            0,
+            2
+          ],
+          "0.2-0.3": [
+            0,
+            2
+          ],
+          "0.3-0.5": [
+            5,
+            601
+          ],
+          "0.5-1.0": [
+            2,
+            371
+          ]
+        }
+      },
+      {
+        "seed": 4000,
+        "window_recall": 0.0064,
+        "positive_decided_windows": 941,
+        "healthy_runs": 0,
+        "false_alarm_runs": 0,
+        "faulty_runs": 20,
+        "faulty_runs_detected": 0,
+        "faulty_runs_alarm_before_onset": 0,
+        "recall_by_window_current_loss": {
+          "0.0-0.1": [
+            0,
+            0
+          ],
+          "0.1-0.2": [
+            0,
+            1
+          ],
+          "0.2-0.3": [
+            0,
+            5
+          ],
+          "0.3-0.5": [
+            6,
+            752
+          ],
+          "0.5-1.0": [
+            0,
+            183
+          ]
+        }
+      },
+      {
+        "seed": 5000,
+        "window_recall": 0.0137,
+        "positive_decided_windows": 946,
+        "healthy_runs": 0,
+        "false_alarm_runs": 0,
+        "faulty_runs": 20,
+        "faulty_runs_detected": 0,
+        "faulty_runs_alarm_before_onset": 0,
+        "recall_by_window_current_loss": {
+          "0.0-0.1": [
+            0,
+            0
+          ],
+          "0.1-0.2": [
+            0,
+            0
+          ],
+          "0.2-0.3": [
+            0,
+            7
+          ],
+          "0.3-0.5": [
+            9,
+            639
+          ],
+          "0.5-1.0": [
+            4,
+            300
+          ]
+        }
+      }
+    ],
+    "gradual degradation (OOD)": [
+      {
+        "seed": 1000,
+        "window_recall": 0.0129,
+        "positive_decided_windows": 1011,
+        "healthy_runs": 0,
+        "false_alarm_runs": 0,
+        "faulty_runs": 20,
+        "faulty_runs_detected": 1,
+        "faulty_runs_alarm_before_onset": 1,
+        "recall_by_window_current_loss": {
+          "0.0-0.1": [
+            0,
+            164
+          ],
+          "0.1-0.2": [
+            2,
+            170
+          ],
+          "0.2-0.3": [
+            2,
+            199
+          ],
+          "0.3-0.5": [
+            9,
+            365
+          ],
+          "0.5-1.0": [
+            0,
+            113
+          ]
+        }
+      },
+      {
+        "seed": 2000,
+        "window_recall": 0.0105,
+        "positive_decided_windows": 1047,
+        "healthy_runs": 0,
+        "false_alarm_runs": 0,
+        "faulty_runs": 20,
+        "faulty_runs_detected": 1,
+        "faulty_runs_alarm_before_onset": 2,
+        "recall_by_window_current_loss": {
+          "0.0-0.1": [
+            2,
+            206
+          ],
+          "0.1-0.2": [
+            0,
+            208
+          ],
+          "0.2-0.3": [
+            4,
+            188
+          ],
+          "0.3-0.5": [
+            2,
+            347
+          ],
+          "0.5-1.0": [
+            3,
+            98
+          ]
+        }
+      },
+      {
+        "seed": 3000,
+        "window_recall": 0.0092,
+        "positive_decided_windows": 976,
+        "healthy_runs": 0,
+        "false_alarm_runs": 0,
+        "faulty_runs": 20,
+        "faulty_runs_detected": 1,
+        "faulty_runs_alarm_before_onset": 0,
+        "recall_by_window_current_loss": {
+          "0.0-0.1": [
+            4,
+            191
+          ],
+          "0.1-0.2": [
+            1,
+            161
+          ],
+          "0.2-0.3": [
+            1,
+            205
+          ],
+          "0.3-0.5": [
+            3,
+            322
+          ],
+          "0.5-1.0": [
+            0,
+            97
+          ]
+        }
+      },
+      {
+        "seed": 4000,
+        "window_recall": 0.0074,
+        "positive_decided_windows": 941,
+        "healthy_runs": 0,
+        "false_alarm_runs": 0,
+        "faulty_runs": 20,
+        "faulty_runs_detected": 0,
+        "faulty_runs_alarm_before_onset": 0,
+        "recall_by_window_current_loss": {
+          "0.0-0.1": [
+            3,
+            181
+          ],
+          "0.1-0.2": [
+            2,
+            165
+          ],
+          "0.2-0.3": [
+            0,
+            164
+          ],
+          "0.3-0.5": [
+            2,
+            350
+          ],
+          "0.5-1.0": [
+            0,
+            81
+          ]
+        }
+      },
+      {
+        "seed": 5000,
+        "window_recall": 0.0137,
+        "positive_decided_windows": 946,
+        "healthy_runs": 0,
+        "false_alarm_runs": 0,
+        "faulty_runs": 20,
+        "faulty_runs_detected": 0,
+        "faulty_runs_alarm_before_onset": 0,
+        "recall_by_window_current_loss": {
+          "0.0-0.1": [
+            4,
+            184
+          ],
+          "0.1-0.2": [
+            1,
+            178
+          ],
+          "0.2-0.3": [
+            2,
+            180
+          ],
+          "0.3-0.5": [
+            5,
+            311
+          ],
+          "0.5-1.0": [
+            1,
+            93
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -10,6 +10,18 @@ Fault types (injected, permanent from a random onset):
   1 = panel failure : the panel output collapses (open/short) -> V~0, I~0 even when lit
   2 = cell failure  : one of the two series cells is dead   -> V ~ halves, I very low
 Labels come from the injector (ground truth), not from thresholds.
+
+TEST-ONLY (out-of-distribution) fault types, never drawn at random and never used for training;
+they exist only for python/exp_ood_faults.py:
+  3 = partial shading      : part of the panel is shadowed -> I drops to 40-70 %, V almost unchanged
+  4 = gradual degradation  : I falls linearly from 100 % at onset to 30-60 % at the end of the run,
+                             V to 85-95 %
+Optional knobs for the sensitivity study (python/exp_sensitivity.py); defaults reproduce the
+original simulator bit-for-bit (same random draws in the same order):
+  noise_pct : extra Gaussian sensor noise, std = noise_pct % of full scale (4900 mV, 480 mA),
+              drawn from a separate RNG stream so all other draws are unchanged
+  ecl_frac  : force the eclipse fraction of the orbit (default: uniform 0 .. 0.38)
+  severity  : scale fault depth; multiplier m becomes 1 - severity * (1 - m); 1.0 = nominal
 """
 import numpy as np
 
@@ -37,7 +49,7 @@ def _random_rotation(rng):
                      [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]])
 
 
-def generate_run(seed, n_orbits=3, fault_type=None):
+def generate_run(seed, n_orbits=3, fault_type=None, noise_pct=0.0, ecl_frac=None, severity=1.0):
     """Return dict with V [mV] (N,5), I [mA] (N,5), per-sample fault label, lit flag, meta."""
     rng = np.random.default_rng(seed)
     n = int(n_orbits * ORBIT_S / DT_S)
@@ -55,7 +67,8 @@ def generate_run(seed, n_orbits=3, fault_type=None):
     cosang = sun_body @ PANEL_NORMALS.T                 # (N,5)
 
     # --- eclipse (depends on beta angle -> fraction varies per run) -------------
-    ecl_frac = rng.uniform(0.0, 0.38)
+    ecl_draw = rng.uniform(0.0, 0.38)          # always drawn to keep the RNG sequence fixed
+    ecl_frac = ecl_draw if ecl_frac is None else float(ecl_frac)
     phase = (t / ORBIT_S + rng.uniform()) % 1.0
     eclipse = np.abs(phase - 0.5) < ecl_frac / 2
     lit = np.clip(cosang, 0, None) * (~eclipse)[:, None]          # illumination 0..1
@@ -74,27 +87,44 @@ def generate_run(seed, n_orbits=3, fault_type=None):
     if fault_type is None:
         fault_type = int(rng.choice([0, 1, 2], p=[0.55, 0.225, 0.225]))
     fault = np.zeros(n, dtype=bool)
+    i_loss = np.zeros(n)                # 1 - current multiplier on the bad panel (ground truth depth)
     bad_panel = -1
     onset = n
+    sev = lambda m: 1.0 - severity * (1.0 - m)
     if fault_type != 0:
         bad_panel = int(rng.integers(0, 5))
         onset = int(rng.uniform(0.3, 0.75) * n)
         fault[onset:] = True
         if fault_type == 1:
-            V[onset:, bad_panel] *= rng.uniform(0.0, 0.05)
-            I[onset:, bad_panel] *= rng.uniform(0.0, 0.03)
+            mv, mi = sev(rng.uniform(0.0, 0.05)), sev(rng.uniform(0.0, 0.03))
+        elif fault_type == 2:
+            mv, mi = sev(rng.uniform(0.45, 0.55)), sev(rng.uniform(0.04, 0.12))
+        elif fault_type == 3:      # TEST-ONLY: partial shading
+            mv, mi = sev(rng.uniform(0.92, 1.0)), sev(rng.uniform(0.4, 0.7))
+        elif fault_type == 4:      # TEST-ONLY: gradual degradation (linear ramp to the end of the run)
+            ramp = np.linspace(0.0, 1.0, n - onset)
+            mv = 1.0 - ramp * (1.0 - sev(rng.uniform(0.85, 0.95)))
+            mi = 1.0 - ramp * (1.0 - sev(rng.uniform(0.3, 0.6)))
         else:
-            V[onset:, bad_panel] *= rng.uniform(0.45, 0.55)
-            I[onset:, bad_panel] *= rng.uniform(0.04, 0.12)
+            raise ValueError(f"unknown fault_type {fault_type}")
+        V[onset:, bad_panel] *= mv
+        I[onset:, bad_panel] *= mi
+        i_loss[onset:] = 1.0 - mi
 
     # --- sensor noise + quantisation (12-bit-ish V in mV, 4 mA I steps) ---------
-    V = np.clip(V + rng.normal(0, 25, V.shape), 0, None)
-    I = np.clip(I + rng.normal(0, 4, I.shape), 0, None)
+    V = V + rng.normal(0, 25, V.shape)
+    I = I + rng.normal(0, 4, I.shape)
+    if noise_pct > 0:
+        rx = np.random.default_rng([seed, 7919])
+        V = V + rx.normal(0, 4900 * noise_pct / 100, V.shape)
+        I = I + rx.normal(0, 480 * noise_pct / 100, I.shape)
+    V = np.clip(V, 0, None)
+    I = np.clip(I, 0, None)
     V = np.round(V)
     I = np.round(I / 4.0) * 4.0
 
     return dict(V=V, I=I, fault=fault, lit=lit, eclipse=eclipse, fault_type=fault_type,
-                bad_panel=bad_panel, onset=onset, seed=seed, t=t)
+                bad_panel=bad_panel, onset=onset, seed=seed, t=t, ecl_frac=ecl_frac, i_loss=i_loss)
 
 
 def generate_dataset(n_runs=60, seed0=1000, n_orbits=3):

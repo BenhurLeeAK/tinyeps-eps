@@ -1,0 +1,535 @@
+{
+  "note": "SIMULATED DATA. Same six features, 60%-lit gate and run-wise split (40 train / 20 test satellites) as train_eval.py; mean +/- std over 5 dataset seeds; all fitting and hyper-parameter choices on training runs only. Window metrics on decided test windows; run-level counts use the 3-consecutive-window alarm rule, summed over the 5 seeds.",
+  "seeds": [
+    1000,
+    2000,
+    3000,
+    4000,
+    5000
+  ],
+  "size_definition": "(parameters a microcontroller would have to store; scaler folded where possible):\n  ours 7 x 4 B; threshold 2 x 4 B; tree: internal node 7 B (float32 threshold + uint8 feature +\n  2 x uint8 child index), leaf 1 B (class); mlp (6*8+8+8+1) x 4 B (scaler folded into layer 1);\n  ocsvm (n_SV*6 + n_SV dual coefs + rho + gamma + 12 scaler floats) x 4 B.",
+  "summary": {
+    "ours_lda": {
+      "precision": [
+        0.937,
+        0.031
+      ],
+      "recall": [
+        0.983,
+        0.008
+      ],
+      "f1": [
+        0.959,
+        0.015
+      ],
+      "model_bytes": [
+        28
+      ],
+      "false_alarm_runs_total": 2,
+      "healthy_runs_total": 61,
+      "faulty_runs_detected_total": 39,
+      "faulty_runs_total": 39
+    },
+    "threshold_maxI_maxV": {
+      "precision": [
+        0.938,
+        0.033
+      ],
+      "recall": [
+        0.979,
+        0.014
+      ],
+      "f1": [
+        0.958,
+        0.022
+      ],
+      "model_bytes": [
+        8
+      ],
+      "false_alarm_runs_total": 3,
+      "healthy_runs_total": 61,
+      "faulty_runs_detected_total": 39,
+      "faulty_runs_total": 39
+    },
+    "tree_depth3": {
+      "precision": [
+        0.962,
+        0.021
+      ],
+      "recall": [
+        0.97,
+        0.019
+      ],
+      "f1": [
+        0.966,
+        0.011
+      ],
+      "model_bytes": [
+        49,
+        57
+      ],
+      "false_alarm_runs_total": 2,
+      "healthy_runs_total": 61,
+      "faulty_runs_detected_total": 39,
+      "faulty_runs_total": 39
+    },
+    "mlp_8": {
+      "precision": [
+        0.936,
+        0.032
+      ],
+      "recall": [
+        0.986,
+        0.007
+      ],
+      "f1": [
+        0.96,
+        0.016
+      ],
+      "model_bytes": [
+        260
+      ],
+      "false_alarm_runs_total": 3,
+      "healthy_runs_total": 61,
+      "faulty_runs_detected_total": 39,
+      "faulty_runs_total": 39
+    },
+    "ocsvm": {
+      "precision": [
+        0.648,
+        0.081
+      ],
+      "recall": [
+        0.94,
+        0.023
+      ],
+      "f1": [
+        0.765,
+        0.065
+      ],
+      "model_bytes": [
+        4788,
+        4984,
+        5040,
+        5180,
+        8232
+      ],
+      "false_alarm_runs_total": 19,
+      "healthy_runs_total": 61,
+      "faulty_runs_detected_total": 39,
+      "faulty_runs_total": 39
+    }
+  },
+  "per_seed": {
+    "1000": {
+      "ours_lda": {
+        "precision": 0.9481,
+        "recall": 0.9744,
+        "f1": 0.9611,
+        "decided_windows": 2103,
+        "coverage": 0.7966,
+        "healthy_runs": 11,
+        "false_alarm_runs": 1,
+        "faulty_runs": 9,
+        "faulty_runs_detected": 9,
+        "faulty_runs_alarm_before_onset": 0,
+        "model_bytes": 28,
+        "fitted": {}
+      },
+      "threshold_maxI_maxV": {
+        "precision": 0.9483,
+        "recall": 0.9787,
+        "f1": 0.9633,
+        "decided_windows": 2103,
+        "coverage": 0.7966,
+        "healthy_runs": 11,
+        "false_alarm_runs": 1,
+        "faulty_runs": 9,
+        "faulty_runs_detected": 9,
+        "faulty_runs_alarm_before_onset": 0,
+        "model_bytes": 8,
+        "fitted": {
+          "t_maxI_100mA": 0.36,
+          "t_maxV_V": 2.75
+        }
+      },
+      "tree_depth3": {
+        "precision": 0.9603,
+        "recall": 0.9808,
+        "f1": 0.9705,
+        "decided_windows": 2103,
+        "coverage": 0.7966,
+        "healthy_runs": 11,
+        "false_alarm_runs": 1,
+        "faulty_runs": 9,
+        "faulty_runs_detected": 9,
+        "faulty_runs_alarm_before_onset": 0,
+        "model_bytes": 57,
+        "fitted": {
+          "n_nodes": 15
+        }
+      },
+      "mlp_8": {
+        "precision": 0.9507,
+        "recall": 0.9872,
+        "f1": 0.9686,
+        "decided_windows": 2103,
+        "coverage": 0.7966,
+        "healthy_runs": 11,
+        "false_alarm_runs": 1,
+        "faulty_runs": 9,
+        "faulty_runs_detected": 9,
+        "faulty_runs_alarm_before_onset": 0,
+        "model_bytes": 260,
+        "fitted": {
+          "n_iter": 198
+        }
+      },
+      "ocsvm": {
+        "precision": 0.5972,
+        "recall": 0.9232,
+        "f1": 0.7253,
+        "decided_windows": 2103,
+        "coverage": 0.7966,
+        "healthy_runs": 11,
+        "false_alarm_runs": 6,
+        "faulty_runs": 9,
+        "faulty_runs_detected": 9,
+        "faulty_runs_alarm_before_onset": 3,
+        "model_bytes": 8232,
+        "fitted": {
+          "nu": 0.1,
+          "n_support_vectors": 292
+        }
+      }
+    },
+    "2000": {
+      "ours_lda": {
+        "precision": 0.8881,
+        "recall": 0.9827,
+        "f1": 0.933,
+        "decided_windows": 2198,
+        "coverage": 0.8326,
+        "healthy_runs": 12,
+        "false_alarm_runs": 1,
+        "faulty_runs": 8,
+        "faulty_runs_detected": 8,
+        "faulty_runs_alarm_before_onset": 1,
+        "model_bytes": 28,
+        "fitted": {}
+      },
+      "threshold_maxI_maxV": {
+        "precision": 0.8793,
+        "recall": 0.9554,
+        "f1": 0.9158,
+        "decided_windows": 2198,
+        "coverage": 0.8326,
+        "healthy_runs": 12,
+        "false_alarm_runs": 2,
+        "faulty_runs": 8,
+        "faulty_runs_detected": 8,
+        "faulty_runs_alarm_before_onset": 1,
+        "model_bytes": 8,
+        "fitted": {
+          "t_maxI_100mA": 0.36,
+          "t_maxV_V": 2.7169000000000008
+        }
+      },
+      "tree_depth3": {
+        "precision": 0.9367,
+        "recall": 0.953,
+        "f1": 0.9448,
+        "decided_windows": 2198,
+        "coverage": 0.8326,
+        "healthy_runs": 12,
+        "false_alarm_runs": 1,
+        "faulty_runs": 8,
+        "faulty_runs_detected": 8,
+        "faulty_runs_alarm_before_onset": 0,
+        "model_bytes": 57,
+        "fitted": {
+          "n_nodes": 15
+        }
+      },
+      "mlp_8": {
+        "precision": 0.8842,
+        "recall": 0.9827,
+        "f1": 0.9308,
+        "decided_windows": 2198,
+        "coverage": 0.8326,
+        "healthy_runs": 12,
+        "false_alarm_runs": 2,
+        "faulty_runs": 8,
+        "faulty_runs_detected": 8,
+        "faulty_runs_alarm_before_onset": 1,
+        "model_bytes": 260,
+        "fitted": {
+          "n_iter": 223
+        }
+      },
+      "ocsvm": {
+        "precision": 0.6995,
+        "recall": 0.9678,
+        "f1": 0.812,
+        "decided_windows": 2198,
+        "coverage": 0.8326,
+        "healthy_runs": 12,
+        "false_alarm_runs": 5,
+        "faulty_runs": 8,
+        "faulty_runs_detected": 8,
+        "faulty_runs_alarm_before_onset": 1,
+        "model_bytes": 4984,
+        "fitted": {
+          "nu": 0.05,
+          "n_support_vectors": 176
+        }
+      }
+    },
+    "3000": {
+      "ours_lda": {
+        "precision": 0.976,
+        "recall": 0.976,
+        "f1": 0.976,
+        "decided_windows": 2127,
+        "coverage": 0.8057,
+        "healthy_runs": 12,
+        "false_alarm_runs": 0,
+        "faulty_runs": 8,
+        "faulty_runs_detected": 8,
+        "faulty_runs_alarm_before_onset": 0,
+        "model_bytes": 28,
+        "fitted": {}
+      },
+      "threshold_maxI_maxV": {
+        "precision": 0.979,
+        "recall": 0.976,
+        "f1": 0.9775,
+        "decided_windows": 2127,
+        "coverage": 0.8057,
+        "healthy_runs": 12,
+        "false_alarm_runs": 0,
+        "faulty_runs": 8,
+        "faulty_runs_detected": 8,
+        "faulty_runs_alarm_before_onset": 0,
+        "model_bytes": 8,
+        "fitted": {
+          "t_maxI_100mA": 0.04,
+          "t_maxV_V": 2.852250000000017
+        }
+      },
+      "tree_depth3": {
+        "precision": 0.9968,
+        "recall": 0.9431,
+        "f1": 0.9692,
+        "decided_windows": 2127,
+        "coverage": 0.8057,
+        "healthy_runs": 12,
+        "false_alarm_runs": 0,
+        "faulty_runs": 8,
+        "faulty_runs_detected": 8,
+        "faulty_runs_alarm_before_onset": 0,
+        "model_bytes": 57,
+        "fitted": {
+          "n_nodes": 15
+        }
+      },
+      "mlp_8": {
+        "precision": 0.9731,
+        "recall": 0.976,
+        "f1": 0.9746,
+        "decided_windows": 2127,
+        "coverage": 0.8057,
+        "healthy_runs": 12,
+        "false_alarm_runs": 0,
+        "faulty_runs": 8,
+        "faulty_runs_detected": 8,
+        "faulty_runs_alarm_before_onset": 0,
+        "model_bytes": 260,
+        "fitted": {
+          "n_iter": 201
+        }
+      },
+      "ocsvm": {
+        "precision": 0.7133,
+        "recall": 0.9611,
+        "f1": 0.8189,
+        "decided_windows": 2127,
+        "coverage": 0.8057,
+        "healthy_runs": 12,
+        "false_alarm_runs": 4,
+        "faulty_runs": 8,
+        "faulty_runs_detected": 8,
+        "faulty_runs_alarm_before_onset": 2,
+        "model_bytes": 5180,
+        "fitted": {
+          "nu": 0.05,
+          "n_support_vectors": 183
+        }
+      }
+    },
+    "4000": {
+      "ours_lda": {
+        "precision": 0.9576,
+        "recall": 0.9871,
+        "f1": 0.9722,
+        "decided_windows": 2043,
+        "coverage": 0.7739,
+        "healthy_runs": 12,
+        "false_alarm_runs": 0,
+        "faulty_runs": 8,
+        "faulty_runs_detected": 8,
+        "faulty_runs_alarm_before_onset": 0,
+        "model_bytes": 28,
+        "fitted": {}
+      },
+      "threshold_maxI_maxV": {
+        "precision": 0.9483,
+        "recall": 0.9897,
+        "f1": 0.9686,
+        "decided_windows": 2043,
+        "coverage": 0.7739,
+        "healthy_runs": 12,
+        "false_alarm_runs": 0,
+        "faulty_runs": 8,
+        "faulty_runs_detected": 8,
+        "faulty_runs_alarm_before_onset": 0,
+        "model_bytes": 8,
+        "fitted": {
+          "t_maxI_100mA": 0.04,
+          "t_maxV_V": 3.7485
+        }
+      },
+      "tree_depth3": {
+        "precision": 0.9719,
+        "recall": 0.9794,
+        "f1": 0.9757,
+        "decided_windows": 2043,
+        "coverage": 0.7739,
+        "healthy_runs": 12,
+        "false_alarm_runs": 0,
+        "faulty_runs": 8,
+        "faulty_runs_detected": 8,
+        "faulty_runs_alarm_before_onset": 0,
+        "model_bytes": 49,
+        "fitted": {
+          "n_nodes": 13
+        }
+      },
+      "mlp_8": {
+        "precision": 0.9553,
+        "recall": 0.9897,
+        "f1": 0.9722,
+        "decided_windows": 2043,
+        "coverage": 0.7739,
+        "healthy_runs": 12,
+        "false_alarm_runs": 0,
+        "faulty_runs": 8,
+        "faulty_runs_detected": 8,
+        "faulty_runs_alarm_before_onset": 0,
+        "model_bytes": 260,
+        "fitted": {
+          "n_iter": 216
+        }
+      },
+      "ocsvm": {
+        "precision": 0.7185,
+        "recall": 0.9383,
+        "f1": 0.8138,
+        "decided_windows": 2043,
+        "coverage": 0.7739,
+        "healthy_runs": 12,
+        "false_alarm_runs": 1,
+        "faulty_runs": 8,
+        "faulty_runs_detected": 8,
+        "faulty_runs_alarm_before_onset": 2,
+        "model_bytes": 5040,
+        "fitted": {
+          "nu": 0.05,
+          "n_support_vectors": 178
+        }
+      }
+    },
+    "5000": {
+      "ours_lda": {
+        "precision": 0.9149,
+        "recall": 0.9961,
+        "f1": 0.9538,
+        "decided_windows": 2032,
+        "coverage": 0.7697,
+        "healthy_runs": 14,
+        "false_alarm_runs": 0,
+        "faulty_runs": 6,
+        "faulty_runs_detected": 6,
+        "faulty_runs_alarm_before_onset": 0,
+        "model_bytes": 28,
+        "fitted": {}
+      },
+      "threshold_maxI_maxV": {
+        "precision": 0.9348,
+        "recall": 0.9961,
+        "f1": 0.9645,
+        "decided_windows": 2032,
+        "coverage": 0.7697,
+        "healthy_runs": 14,
+        "false_alarm_runs": 0,
+        "faulty_runs": 6,
+        "faulty_runs_detected": 6,
+        "faulty_runs_alarm_before_onset": 0,
+        "model_bytes": 8,
+        "fitted": {
+          "t_maxI_100mA": 0.04,
+          "t_maxV_V": 2.8173750000000006
+        }
+      },
+      "tree_depth3": {
+        "precision": 0.9451,
+        "recall": 0.9961,
+        "f1": 0.9699,
+        "decided_windows": 2032,
+        "coverage": 0.7697,
+        "healthy_runs": 14,
+        "false_alarm_runs": 0,
+        "faulty_runs": 6,
+        "faulty_runs_detected": 6,
+        "faulty_runs_alarm_before_onset": 0,
+        "model_bytes": 57,
+        "fitted": {
+          "n_nodes": 15
+        }
+      },
+      "mlp_8": {
+        "precision": 0.9181,
+        "recall": 0.9961,
+        "f1": 0.9556,
+        "decided_windows": 2032,
+        "coverage": 0.7697,
+        "healthy_runs": 14,
+        "false_alarm_runs": 0,
+        "faulty_runs": 6,
+        "faulty_runs_detected": 6,
+        "faulty_runs_alarm_before_onset": 0,
+        "model_bytes": 260,
+        "fitted": {
+          "n_iter": 176
+        }
+      },
+      "ocsvm": {
+        "precision": 0.5131,
+        "recall": 0.9073,
+        "f1": 0.6555,
+        "decided_windows": 2032,
+        "coverage": 0.7697,
+        "healthy_runs": 14,
+        "false_alarm_runs": 3,
+        "faulty_runs": 6,
+        "faulty_runs_detected": 6,
+        "faulty_runs_alarm_before_onset": 3,
+        "model_bytes": 4788,
+        "fitted": {
+          "nu": 0.05,
+          "n_support_vectors": 169
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,385 @@
+{
+  "note": "SIMULATED DATA. remove one design choice at a time (LDA detector, same split).",
+  "definitions": "full            : as shipped - 6 permutation-invariant features, 60 %-lit gate, 3-window alarm rule\n  no_gate         : no NO-DECISION gate; trained on ALL training windows, F1 on ALL test windows,\n                    every window votes in the alarm rule\n  no_3window_rule : alarm on the first FAULT window (confirm = 1). Window-level F1 is unchanged by\n                    construction (the rule only acts at run level); its effect shows in the run counts\n  per_panel       : 15 per-panel features (maxV, maxI, meanI of each of the 5 panels) instead of the\n                    6 min/mean-across-panels features; gate and 3-window rule kept\n\nFalse-alarm runs = healthy test runs with at least one alarm (definition as in README); alarms in\nfaulty runs BEFORE the fault onset are counted separately. Counts are summed over the 5 seeds.",
+  "seeds": [
+    1000,
+    2000,
+    3000,
+    4000,
+    5000
+  ],
+  "summary": {
+    "full": {
+      "precision": [
+        0.937,
+        0.031
+      ],
+      "recall": [
+        0.983,
+        0.008
+      ],
+      "f1": [
+        0.959,
+        0.015
+      ],
+      "coverage": [
+        0.796,
+        0.023
+      ],
+      "false_alarm_runs_total": 2,
+      "healthy_runs_total": 61,
+      "false_alarm_runs_per_seed": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "faulty_runs_alarm_before_onset_total": 1,
+      "faulty_runs_detected_total": 39,
+      "faulty_runs_total": 39
+    },
+    "no_gate": {
+      "precision": [
+        0.837,
+        0.04
+      ],
+      "recall": [
+        0.829,
+        0.019
+      ],
+      "f1": [
+        0.832,
+        0.015
+      ],
+      "coverage": [
+        1.0,
+        0.0
+      ],
+      "false_alarm_runs_total": 6,
+      "healthy_runs_total": 61,
+      "false_alarm_runs_per_seed": [
+        1,
+        2,
+        2,
+        0,
+        1
+      ],
+      "faulty_runs_alarm_before_onset_total": 1,
+      "faulty_runs_detected_total": 39,
+      "faulty_runs_total": 39
+    },
+    "no_3window_rule": {
+      "precision": [
+        0.937,
+        0.031
+      ],
+      "recall": [
+        0.983,
+        0.008
+      ],
+      "f1": [
+        0.959,
+        0.015
+      ],
+      "coverage": [
+        0.796,
+        0.023
+      ],
+      "false_alarm_runs_total": 15,
+      "healthy_runs_total": 61,
+      "false_alarm_runs_per_seed": [
+        3,
+        2,
+        3,
+        3,
+        4
+      ],
+      "faulty_runs_alarm_before_onset_total": 9,
+      "faulty_runs_detected_total": 39,
+      "faulty_runs_total": 39
+    },
+    "per_panel": {
+      "precision": [
+        0.923,
+        0.024
+      ],
+      "recall": [
+        0.844,
+        0.059
+      ],
+      "f1": [
+        0.88,
+        0.028
+      ],
+      "coverage": [
+        0.796,
+        0.023
+      ],
+      "false_alarm_runs_total": 3,
+      "healthy_runs_total": 61,
+      "false_alarm_runs_per_seed": [
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "faulty_runs_alarm_before_onset_total": 1,
+      "faulty_runs_detected_total": 36,
+      "faulty_runs_total": 39
+    }
+  },
+  "per_seed": {
+    "1000": {
+      "full": {
+        "precision": 0.9481,
+        "recall": 0.9744,
+        "f1": 0.9611,
+        "decided_windows": 2103,
+        "coverage": 0.7966,
+        "healthy_runs": 11,
+        "false_alarm_runs": 1,
+        "faulty_runs": 9,
+        "faulty_runs_detected": 9,
+        "faulty_runs_alarm_before_onset": 0
+      },
+      "no_gate": {
+        "precision": 0.8795,
+        "recall": 0.815,
+        "f1": 0.846,
+        "decided_windows": 2640,
+        "coverage": 1.0,
+        "healthy_runs": 11,
+        "false_alarm_runs": 1,
+        "faulty_runs": 9,
+        "faulty_runs_detected": 9,
+        "faulty_runs_alarm_before_onset": 0
+      },
+      "no_3window_rule": {
+        "precision": 0.9481,
+        "recall": 0.9744,
+        "f1": 0.9611,
+        "decided_windows": 2103,
+        "coverage": 0.7966,
+        "healthy_runs": 11,
+        "false_alarm_runs": 3,
+        "faulty_runs": 9,
+        "faulty_runs_detected": 9,
+        "faulty_runs_alarm_before_onset": 2
+      },
+      "per_panel": {
+        "precision": 0.933,
+        "recall": 0.7719,
+        "f1": 0.8448,
+        "decided_windows": 2103,
+        "coverage": 0.7966,
+        "healthy_runs": 11,
+        "false_alarm_runs": 1,
+        "faulty_runs": 9,
+        "faulty_runs_detected": 8,
+        "faulty_runs_alarm_before_onset": 0
+      }
+    },
+    "2000": {
+      "full": {
+        "precision": 0.8881,
+        "recall": 0.9827,
+        "f1": 0.933,
+        "decided_windows": 2198,
+        "coverage": 0.8326,
+        "healthy_runs": 12,
+        "false_alarm_runs": 1,
+        "faulty_runs": 8,
+        "faulty_runs_detected": 8,
+        "faulty_runs_alarm_before_onset": 1
+      },
+      "no_gate": {
+        "precision": 0.8178,
+        "recall": 0.8277,
+        "f1": 0.8227,
+        "decided_windows": 2640,
+        "coverage": 1.0,
+        "healthy_runs": 12,
+        "false_alarm_runs": 2,
+        "faulty_runs": 8,
+        "faulty_runs_detected": 8,
+        "faulty_runs_alarm_before_onset": 1
+      },
+      "no_3window_rule": {
+        "precision": 0.8881,
+        "recall": 0.9827,
+        "f1": 0.933,
+        "decided_windows": 2198,
+        "coverage": 0.8326,
+        "healthy_runs": 12,
+        "false_alarm_runs": 2,
+        "faulty_runs": 8,
+        "faulty_runs_detected": 8,
+        "faulty_runs_alarm_before_onset": 2
+      },
+      "per_panel": {
+        "precision": 0.8894,
+        "recall": 0.9356,
+        "f1": 0.9119,
+        "decided_windows": 2198,
+        "coverage": 0.8326,
+        "healthy_runs": 12,
+        "false_alarm_runs": 1,
+        "faulty_runs": 8,
+        "faulty_runs_detected": 8,
+        "faulty_runs_alarm_before_onset": 1
+      }
+    },
+    "3000": {
+      "full": {
+        "precision": 0.976,
+        "recall": 0.976,
+        "f1": 0.976,
+        "decided_windows": 2127,
+        "coverage": 0.8057,
+        "healthy_runs": 12,
+        "false_alarm_runs": 0,
+        "faulty_runs": 8,
+        "faulty_runs_detected": 8,
+        "faulty_runs_alarm_before_onset": 0
+      },
+      "no_gate": {
+        "precision": 0.8366,
+        "recall": 0.8554,
+        "f1": 0.8459,
+        "decided_windows": 2640,
+        "coverage": 1.0,
+        "healthy_runs": 12,
+        "false_alarm_runs": 2,
+        "faulty_runs": 8,
+        "faulty_runs_detected": 8,
+        "faulty_runs_alarm_before_onset": 0
+      },
+      "no_3window_rule": {
+        "precision": 0.976,
+        "recall": 0.976,
+        "f1": 0.976,
+        "decided_windows": 2127,
+        "coverage": 0.8057,
+        "healthy_runs": 12,
+        "false_alarm_runs": 3,
+        "faulty_runs": 8,
+        "faulty_runs_detected": 8,
+        "faulty_runs_alarm_before_onset": 0
+      },
+      "per_panel": {
+        "precision": 0.9397,
+        "recall": 0.7934,
+        "f1": 0.8604,
+        "decided_windows": 2127,
+        "coverage": 0.8057,
+        "healthy_runs": 12,
+        "false_alarm_runs": 0,
+        "faulty_runs": 8,
+        "faulty_runs_detected": 7,
+        "faulty_runs_alarm_before_onset": 0
+      }
+    },
+    "4000": {
+      "full": {
+        "precision": 0.9576,
+        "recall": 0.9871,
+        "f1": 0.9722,
+        "decided_windows": 2043,
+        "coverage": 0.7739,
+        "healthy_runs": 12,
+        "false_alarm_runs": 0,
+        "faulty_runs": 8,
+        "faulty_runs_detected": 8,
+        "faulty_runs_alarm_before_onset": 0
+      },
+      "no_gate": {
+        "precision": 0.8772,
+        "recall": 0.8037,
+        "f1": 0.8388,
+        "decided_windows": 2640,
+        "coverage": 1.0,
+        "healthy_runs": 12,
+        "false_alarm_runs": 0,
+        "faulty_runs": 8,
+        "faulty_runs_detected": 8,
+        "faulty_runs_alarm_before_onset": 0
+      },
+      "no_3window_rule": {
+        "precision": 0.9576,
+        "recall": 0.9871,
+        "f1": 0.9722,
+        "decided_windows": 2043,
+        "coverage": 0.7739,
+        "healthy_runs": 12,
+        "false_alarm_runs": 3,
+        "faulty_runs": 8,
+        "faulty_runs_detected": 8,
+        "faulty_runs_alarm_before_onset": 3
+      },
+      "per_panel": {
+        "precision": 0.9525,
+        "recall": 0.8766,
+        "f1": 0.913,
+        "decided_windows": 2043,
+        "coverage": 0.7739,
+        "healthy_runs": 12,
+        "false_alarm_runs": 0,
+        "faulty_runs": 8,
+        "faulty_runs_detected": 8,
+        "faulty_runs_alarm_before_onset": 0
+      }
+    },
+    "5000": {
+      "full": {
+        "precision": 0.9149,
+        "recall": 0.9961,
+        "f1": 0.9538,
+        "decided_windows": 2032,
+        "coverage": 0.7697,
+        "healthy_runs": 14,
+        "false_alarm_runs": 0,
+        "faulty_runs": 6,
+        "faulty_runs_detected": 6,
+        "faulty_runs_alarm_before_onset": 0
+      },
+      "no_gate": {
+        "precision": 0.7734,
+        "recall": 0.8452,
+        "f1": 0.8077,
+        "decided_windows": 2640,
+        "coverage": 1.0,
+        "healthy_runs": 14,
+        "false_alarm_runs": 1,
+        "faulty_runs": 6,
+        "faulty_runs_detected": 6,
+        "faulty_runs_alarm_before_onset": 0
+      },
+      "no_3window_rule": {
+        "precision": 0.9149,
+        "recall": 0.9961,
+        "f1": 0.9538,
+        "decided_windows": 2032,
+        "coverage": 0.7697,
+        "healthy_runs": 14,
+        "false_alarm_runs": 4,
+        "faulty_runs": 6,
+        "faulty_runs_detected": 6,
+        "faulty_runs_alarm_before_onset": 2
+      },
+      "per_panel": {
+        "precision": 0.9008,
+        "recall": 0.8417,
+        "f1": 0.8703,
+        "decided_windows": 2032,
+        "coverage": 0.7697,
+        "healthy_runs": 14,
+        "false_alarm_runs": 1,
+        "faulty_runs": 6,
+        "faulty_runs_detected": 5,
+        "faulty_runs_alarm_before_onset": 0
+      }
+    }
+  }
+}

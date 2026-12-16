@@ -2,7 +2,7 @@ CC      ?= gcc
 CFLAGS  ?= -O2 -std=c99 -Wall -Wextra -Wpedantic
 BUILD   := build
 
-.PHONY: all test results clean
+.PHONY: all test results experiments clean
 
 all: $(BUILD)/test_host $(BUILD)/te_host_sim
 
@@ -21,6 +21,10 @@ test: all
 # regenerate everything on simulated data (needs numpy, scikit-learn, matplotlib)
 results:
 	cd python && python3 train_eval.py && python3 export_c.py
+
+# extra experiments (baselines, ablations, sensitivity, out-of-distribution faults) -> results/exp_*
+experiments:
+	cd python && python3 exp_baselines.py && python3 exp_ablations.py && python3 exp_sensitivity.py && python3 exp_ood_faults.py
 
 clean:
 	rm -rf $(BUILD)
